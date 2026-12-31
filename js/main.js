@@ -41,7 +41,8 @@ function renderQuestion(elements, session) {
   }
 
   if (elements.questionEl) {
-    elements.questionEl.textContent = question.prompt ?? question.question ?? "";
+    elements.questionEl.textContent =
+      question.prompt ?? question.question ?? question.text ?? "";
   }
 
   if (elements.optionsEl) {

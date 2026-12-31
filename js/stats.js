@@ -1,3 +1,4 @@
+
 export function calculateAccuracy(correctCount, totalQuestions) {
   if (
     !Number.isFinite(correctCount) ||
@@ -5,7 +6,7 @@ export function calculateAccuracy(correctCount, totalQuestions) {
     totalQuestions <= 0
   ) {
     return 0;
-  }ز
+  }
 
   const ratio = correctCount / totalQuestions;
   return Math.round(ratio * 100);

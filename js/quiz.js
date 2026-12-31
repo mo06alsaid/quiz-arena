@@ -30,7 +30,7 @@ export function createQuizSession(questions = [], rules = QUIZ_RULES) {
     }
 
     const answerKey =
-      typeof question.answerIndex === "number" ? question.answerIndex : question.correctIndex;
+      typeof question.answerIndex === "number" ? question.answerIndex : question.correctIndex ?? question.answer;
     const isCorrect = selectedIndex === answerKey;
 
     let earnedPoints = 0;

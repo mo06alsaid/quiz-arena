@@ -7,7 +7,8 @@ export function validateQuestion(question) {
     return { valid: false, error: "Question must be an object." };
   }
 
-  if (!isNonEmptyString(question.prompt)) {
+  const promptValue = question.prompt ?? question.text ?? question.question;
+  if (!isNonEmptyString(promptValue)) {
     return { valid: false, error: "Question prompt is required." };
   }
 
@@ -20,7 +21,7 @@ export function validateQuestion(question) {
     return { valid: false, error: "Options cannot be empty." };
   }
 
-  const answerIndex = question.answerIndex;
+  const answerIndex = question.answerIndex ?? question.answer;
   const isValidIndex =
     Number.isInteger(answerIndex) &&
     answerIndex >= 0 &&
